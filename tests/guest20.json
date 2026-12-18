@@ -1,0 +1,82 @@
+[
+  {
+    "text": "早上就到了，能先办入住吗？",
+    "expected": "checkin"
+  },
+  {
+    "text": "Do I have to be out of my room by noon?",
+    "expected": "checkout"
+  },
+  {
+    "text": "能不能把退房推迟到下午两点？",
+    "expected": "late_checkout"
+  },
+  {
+    "text": "My train leaves this evening. Can you keep my suitcase for a few hours after I check out?",
+    "expected": "luggage"
+  },
+  {
+    "text": "凌晨一点多才到，还有人接待吗？",
+    "expected": "late_arrival"
+  },
+  {
+    "text": "Which floor is breakfast on, and when does it finish?",
+    "expected": "breakfast"
+  },
+  {
+    "text": "我找不到无线网络的密码，在哪看？",
+    "expected": "wifi"
+  },
+  {
+    "text": "Is there somewhere to park a car overnight?",
+    "expected": "parking"
+  },
+  {
+    "text": "衣服湿了，住店期间能洗和烘干吗？",
+    "expected": "laundry"
+  },
+  {
+    "text": "Is there a lift for someone using a wheelchair?",
+    "expected": "access"
+  },
+  {
+    "text": "周围有哪些值得走走看看的景点？",
+    "expected": "nearby"
+  },
+  {
+    "text": "Any good places for a cup of coffee around here?",
+    "expected": "coffee"
+  },
+  {
+    "text": "想吃点地道的武汉小吃，推荐哪条街？",
+    "expected": "food"
+  },
+  {
+    "text": "Which subway stop should I get off at for the hotel?",
+    "expected": "metro"
+  },
+  {
+    "text": "从天河机场过来搭哪条线？",
+    "expected": "airport"
+  },
+  {
+    "text": "Can my cab come right up to the entrance?",
+    "expected": "taxi"
+  },
+  {
+    "text": "这幢楼当年是谁建的，哪年完工？",
+    "expected": "history"
+  },
+  {
+    "text": "What’s special about the red brick buildings and their courtyard?",
+    "expected": "architecture"
+  },
+  {
+    "text": "给我讲讲老木门是怎么修好的吧。",
+    "expected": "restoration"
+  },
+  {
+    "text": "How many guest rooms were there when the hotel first opened?",
+    "expected": "opening"
+  }
+]

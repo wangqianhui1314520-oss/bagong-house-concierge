@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前台工作台 · 巴公房子</title><link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/desk.css"><link rel="stylesheet" href="/staff.css">
+<script defer src="/orb.js"></script><script defer src="/desk.js"></script><script defer src="/staff.js"></script></head>
+<body>
+<header>
+ <div class="brand"><img alt="" src="/logo.svg"><div>巴公房子<small>BAGONG HOUSE</small></div></div>
+ <div class="clock"><time id="clock"></time><span id="date"></span></div>
+ <div class="title" id="publicTitle">前台工作台 <span>FRONT DESK</span></div>
+ <nav id="tabs" aria-label="前台功能" hidden>
+  <button id="deskTab" data-view="desk"><i data-i="team"></i>在线接待 <b id="waitingChats" hidden></b></button>
+  <button id="ordersTab" data-view="orders"><i data-i="list"></i>服务工单 <b id="pendingOrders" aria-live="polite" hidden></b></button>
+  <button id="statsTab" data-view="stats"><i data-i="chart"></i>运营统计</button>
+ </nav>
+ <div id="accountNav" class="nav" hidden><span id="live" class="signal">连接中</span><a id="guest" href="http://127.0.0.1:8832/" target="_blank" rel="noopener">住客端 <i data-i="link"></i></a><button class="icon" id="full" title="切换全屏" aria-label="切换全屏" data-i="expand"></button><button id="account" title="账户设置与退出"><i data-i="user"></i><span id="staffLabel"></span></button></div>
+</header>
+<main id="access">
+ <section class="portal box">
+  <div class="beacon">
+   <div class="markers" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+   <div class="eyebrow">BAGONG &nbsp; / &nbsp; CONCIERGE</div>
+   <div id="authOrb"><canvas id="orb" data-mode="idle" aria-label="接待状态动态粒子球"></canvas></div>
+   <div class="portalCaption">巴公房子 · 住客服务中心</div>
+  </div>
+  <div class="gate">
+   <div class="eyebrow"><i data-i="shield"></i> STAFF ACCESS</div>
+   <h1 id="accessTitle">正在连接…</h1>
+   <form id="staffForm" novalidate hidden>
+    <label id="codeLabel" hidden>前台激活码
+     <input id="setupCode" name="code" type="password" autocomplete="off" placeholder="输入本机激活码">
+     <small>双击「查看前台激活码.cmd」，只填最新的 12 位码，10 分钟内有效。</small>
+    </label>
+    <label>员工账号<input id="staffName" name="username" required maxlength="48" aria-describedby="nameHint loginError" autocomplete="username" placeholder="请输入员工账号">
+     <small id="nameHint" hidden>例如 前台、admin 或 100086。支持 2–24 位账号，纯数字工号限 2–10 位。</small>
+    </label>
+    <label>密码<input id="staffPassword" name="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="请输入密码"></label>
+    <p id="loginError" class="error" role="alert"></p>
+    <button type="submit" class="solid" id="signIn">登录</button>
+   </form>
+   <button class="outline" id="retrySession" hidden>重新连接</button>
+  </div>
+ </section>
+</main>
+<main id="desk" hidden>
+ <div class="left">
+  <section class="box queue">
+   <h2><i data-i="team"></i>接待队列 <em id="count">00</em></h2>
+   <div id="filters">
+    <button data-filter="all" class="on">全部</button><button data-filter="waiting">待接入 <b id="numWait">0</b></button><button data-filter="active">接待中 <b id="numActive">0</b></button>
+   </div>
+   <div id="tickets"></div>
+  </section>
+  <section class="box engine">
+   <div class="engineTitle"><span><i data-i="spark"></i> AI 引擎</span><small id="health">待命</small></div>
+   <div id="model">—</div>
+   <div class="stats"><span>请求成功<b id="usage">—</b></span><span>最近响应<b id="latency">—</b></span><span>本地备援<b id="backup">—</b></span></div>
+  </section>
+ </div>
+ <section id="core" class="box">
+  <div id="idle">
+   <div id="coreLabel"><b></b> BAGONG &nbsp; / &nbsp; CONCIERGE <b></b></div>
+   <div class="orbits" id="orbHome"></div>
+   <div class="idleText"><h1 id="standby">前台就绪</h1><p id="guide">等待住客转接，收到请求后在此回复。</p></div>
+   <a href="http://127.0.0.1:8832/" id="try" class="outline" target="_blank" rel="noopener">打开住客页 <i data-i="link"></i></a>
+   <div class="markers"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+  </div>
+  <div id="chat" hidden>
+   <div class="bar">
+    <div><h2 id="gtitle"></h2><div id="topic"></div></div>
+    <button id="accept" class="solid">接入</button>
+   </div>
+   <div id="flow" aria-live="polite"></div>
+   <div class="compose">
+    <div id="tools"><button id="generate"><i data-i="spark"></i><span id="genlabel">AI 拟答</span></button><button id="welcome">问候语</button><button id="hold">请稍候</button></div>
+    <div id="draftnote"></div>
+    <form id="reply"><textarea id="entry" maxlength="300" rows="3" aria-label="前台回复" placeholder="输入回复，勿索要任何证件或电话…" autocomplete="off"></textarea><div><span>Enter 发送 · Shift + Enter 换行</span><button type="submit" class="solid" id="send">发送 <i data-i="send"></i></button></div></form>
+   </div>
+  </div>
+ </section>
+ <aside class="right">
+  <section id="mini" class="box" hidden><div id="miniOrb"></div><div><span id="state" class="signal">等待接入</span><p id="duration"></p></div></section>
+  <section class="box library">
+   <h2><i data-i="book"></i>知识库<em id="nCards"></em></h2>
+   <label class="search"><i data-i="search"></i><input id="search" type="search" placeholder="搜索中英文问题、关键词" autocomplete="off"></label>
+   <div id="cats"></div>
+   <div id="kb"></div>
+   <div class="refKey"><span><b></b> 公开资料</span><span><b></b> 自拟须知</span><span id="matches"></span></div>
+  </section>
+ </aside>
+</main>
+<main id="orders" hidden>
+ <section class="box jobs">
+  <h2><i data-i="list"></i>工单队列 <em id="orderCount"></em></h2>
+  <div id="jobFilters">
+   <button data-group="all">全部</button><button data-group="pending">待接单</button><button data-group="active">进行中</button><button data-group="closed">已归档</button>
+  </div>
+  <p class="orderHint" role="status"></p>
+  <div id="jobList"></div>
+ </section>
+ <section class="box detail" id="jobDetail" aria-label="工单详情"></section>
+</main>
+<main id="stats" hidden>
+ <section class="box overview">
+  <h2><i data-i="chart"></i>服务总览 <em id="synced"></em></h2>
+  <p class="orderHint" role="status"></p>
+  <div id="metrics"></div>
+ </section>
+ <section class="box summary">
+  <h2><i data-i="box"></i>服务分布 <em>按工单数</em></h2>
+  <div id="mix"></div>
+ </section>
+ <section class="box summary">
+  <h2><i data-i="star"></i>住客评价 <em id="ratingCount"></em></h2>
+  <div id="stars"></div>
+ </section>
+</main>
+<footer><span><i data-i="shield"></i> 仅限员工使用</span><div class="rail"></div><span>BAGONG HOUSE &nbsp; / &nbsp; FRONT DESK</span></footer>
+<div id="toast" role="status" hidden></div>
+<dialog id="confirm"><h2>结束当前接待？</h2><p>双方的本次人工消息将被清除，住客可重新提问。</p><div><button id="cancel" class="outline">继续接待</button><button id="end" class="solid">结束会话</button></div></dialog>
+<dialog id="profile" aria-labelledby="profileTitle">
+ <div class="modalTop"><h2 id="profileTitle"><i data-i="user"></i>员工账户</h2><button class="icon" data-close aria-label="关闭" data-i="close"></button></div>
+ <div class="profileRow"><strong id="accountName"></strong><button id="logout" class="outline">退出登录</button></div>
+ <form id="changePassword">
+  <label>当前密码<input type="password" id="oldPassword" required maxlength="128" autocomplete="current-password"></label>
+  <label>新密码<input type="password" id="newPassword" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="8–128 位"></label>
+  <label>确认新密码<input type="password" id="repeatPassword" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+  <p class="error" id="passwordError" role="alert"></p>
+  <button id="change" class="solid" type="submit">修改密码</button>
+ </form>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+ <div class="modalTop"><h2 id="editTitle"><i data-i="book"></i>编辑自拟须知</h2><button class="icon" data-close aria-label="关闭" data-i="close"></button></div>
+ <strong id="editQuestion"></strong>
+ <form id="publishForm">
+  <label>中文答复 <small id="lenZh"></small><textarea id="answerZh" rows="4" required maxlength="300"></textarea></label>
+  <label>English <small id="lenEn"></small><textarea id="answerEn" rows="4" required maxlength="300" lang="en"></textarea></label>
+  <small>发布后住客端可查询新答复。请勿填写个人信息或密钥。</small>
+  <p class="error" id="editError" role="alert"></p>
+  <div class="editActions">
+   <button class="outline" type="button" id="resetCard">恢复默认</button>
+   <button class="outline" type="button" id="reloadCard" hidden>载入最新版本</button>
+   <button class="solid" id="publish" type="submit">发布双语答复</button>
+  </div>
+ </form>
+</dialog>
+</body></html>

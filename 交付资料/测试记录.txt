@@ -1,0 +1,70 @@
+巴公房子 · V5.0｜2026-12-18 本机验收
+使用临时账号和数据库、合成语音及模拟麦克风。测试用例并非赛事题库。
+标准题和预置短语与改写题分开统计；Kimi 用例记录的是一次运行，并非所有问题均由云端测试。
+
+python -B -X utf8 tests/coverage.py
+knowledge: 86 public: 44 demo: 42
+canonical: 172 / 172
+editorial phrases: 1029 / 1029
+paraphrases: 88 / 88
+PASS: 56 numeric grounding checks
+PASS: privacy fixtures, 13 disambiguation / multi-intent / no-answer cases
+exit=0
+
+python -B -X utf8 tests/test_operations.py
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.071s
+
+OK
+exit=0
+
+python -B -X utf8 tests/accounts_api.py
+PASS role isolation, activation, favorites, order lifecycle, idempotency, revision and restart
+PASS salted credentials, cookie flags, session rotation, expiry, logout, throttling and no stored plaintext secrets
+exit=0
+
+python -B -X utf8 tests/accounts_browser.py
+PASS guest registration, two-item review, tour chapters and desk enrollment
+PASS dispatch -> working -> done -> five-star rating -> live stats
+PASS published FAQ -> guest answer, anonymous live handoff, order suggestion
+PASS same-browser role separation, sign out/in, saved language and favorites, mobile, no page errors
+exit=0
+
+python -B -X utf8 tests/signup_browser.py
+PASS staff setup -> logout -> login: 前台
+PASS guest registration -> logout -> login: 小舟
+PASS staff setup -> logout -> login: 100086
+exit=0
+
+python -B -X utf8 tests/browser.py
+guest kimi-k3.1-pro ['breakfast', 'luggage'] ok 4715
+guest kimi-k3.1-pro ['history', 'restoration'] ok 6458
+guest kimi-k3.1-pro ['gude_temple', 'zhiyinhao'] ok 7474
+guest kimi-k3.1-pro ['bottled_water'] ok 5432
+privacy: blocked before POST, server 422, queue isolated
+guest kimi-k3.1-pro ['late_checkout'] ok 10574
+PASS: Kimi generated guest answers and a staff draft; not auto-sent; staff override, receipt and cleanup; desktop + mobile; 0 page errors
+exit=0
+
+python -B -X utf8 tests/tour_browser.py
+PASS live guest login UI, 5 chapters, muted zh/en playback and stop, anonymous desk locked
+exit=0
+
+python -B -X utf8 tests/voice_browser.py 8832
+asr 200
+preview 200
+stream 200
+tts 200
+question 早餐几点开始
+tts 200
+answer 早餐每天07:00开始，供应到10:00，在一楼餐厅。是否含早请查看预订确认单，需要加购可向前台询价。
+caption lengths [23, 0, 57, 6, 12, 18, 24, 30, 36, 40, 42, 47, 51, 51]
+asr 200
+tts 200
+asr 200
+join 200
+end 200
+tts 200
+PASS simulated microphone -> local ASR -> Kimi stream -> WAV playback -> listen again -> replay interrupt -> review -> front desk -> replay stop -> mobile exit
+exit=0

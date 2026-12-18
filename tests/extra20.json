@@ -1,0 +1,22 @@
+[
+  {"text":"我明天最早几点能办入住呀？","expected":"checkin"},
+  {"text":"明天想多睡一会儿，能晚点退房吗？","expected":"late_checkout"},
+  {"text":"退了房还想去附近逛逛，箱子能先放前台吗？","expected":"luggage"},
+  {"text":"我今晚估计凌晨一点才到，还能办入住吗？","expected":"late_arrival"},
+  {"text":"出差报销用的住宿发票怎么开？","expected":"invoice"},
+  {"text":"我家有只小狗，可以带进酒店住吗？","expected":"pets"},
+  {"text":"早饭一般几点开始供应呀？","expected":"breakfast"},
+  {"text":"自己开车过来的话，车停哪儿方便？","expected":"parking"},
+  {"text":"听说这里分大巴公和小巴公，有什么区别呀？","expected":"architecture"},
+  {"text":"这栋红砖老楼最早是谁建的呀？","expected":"history"},
+  {"text":"What time do I need to be out of my room tomorrow?","expected":"checkout"},
+  {"text":"How do I get online with the hotel Wi-Fi?","expected":"wifi"},
+  {"text":"Could someone come and tidy up my room this afternoon?","expected":"housekeeping"},
+  {"text":"Is there anywhere I can wash my clothes at the hotel?","expected":"laundry"},
+  {"text":"Do you have a place where I can work out?","expected":"gym"},
+  {"text":"Which subway station is closest to the hotel?","expected":"metro"},
+  {"text":"What's the best way to get here from Tianhe Airport?","expected":"airport"},
+  {"text":"How do I get to Hankou Railway Station from here?","expected":"hankou"},
+  {"text":"Where can I grab a good coffee nearby?","expected":"coffee"},
+  {"text":"Where should I stand to get a nice photo of the building?","expected":"photo"}
+]

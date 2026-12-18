@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>巴公房子 · 双语住客助手 V5</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;width:210mm;color:#1e413a;font:10.4pt/1.65 "Microsoft YaHei",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+header{height:54mm;background:#f5eddd;padding:11mm 0 0 14mm;position:relative;overflow:hidden}
+header img{position:absolute;width:73mm;right:1mm;bottom:2.5mm}header b,footer b{font:700 9pt Georgia;letter-spacing:1.7px;color:#9f4c32}
+header small{position:absolute;bottom:2mm;right:5mm;font-size:7pt;color:#775636}
+h1,h2{font-family:SimSun,serif;line-height:1.4;margin:0}h1{font-size:22pt;margin:3mm 0 2mm}h2{font-size:14pt;margin:4mm 0 1.6mm}
+p{margin:1.3mm 0}main{padding:2mm 14mm 0}a{color:#8e452b;text-decoration:underline;text-underline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}
+.grid article{padding:3mm 4mm;background:#f3f5ec;border-radius:3mm;color:#214840;font-size:10pt}.grid article:last-child{background:#10293a;color:#e9faff}
+.grid b{font-size:11pt}.grid article:last-child a{color:#a4e2e2}
+table{width:100%;border-collapse:collapse;font-size:10pt}td{padding:2mm 0;border-bottom:1px solid #e4ddcf;vertical-align:top}td:first-child{font-weight:600;color:#94422e;width:36mm}
+aside{background:#f8f2e7;border-left:3px solid #a35a37;padding:2.5mm 4mm;margin-top:3mm;font-size:10pt}
+footer{margin:5mm 14mm 0;border-top:1px solid #d4d7c9;padding-top:3mm;color:#667669;font-size:9pt}
+</style></head><body>
+<header><img alt="红砖转角" src="../web/house.svg"><b>SAIG &nbsp; / &nbsp; 32 &nbsp; · &nbsp; GUEST SERVICES &nbsp; 05</b>
+<h1>巴公房子中英文住客助手</h1>
+<p>从“请送两条毛巾”到前台接单、住客评价</p>
+<p>T06 社区与本地服务　·　数命 SPU 社区代发</p><small>AI 辅助绘制</small></header>
+<main>
+<div class="grid"><article><b>住客　/　<a href="http://127.0.0.1:8832/">打开 8832</a></b><p>免登录问答、转人工和五段双语导览。右上角注册昵称后，可以收藏常用问题、提交六类客房服务、看进度与评分。</p></article>
+<article><b>员工　/　<a href="http://127.0.0.1:8833/">打开 8833</a></b><p>首次双击「查看前台激活码.cmd」，十分钟内设员工账号与密码。登录后接待访客、处理工单、发布双语须知及查看统计。</p></article></div>
+<h2>五分钟现场验收</h2>
+<table>
+<tr><td>问答准确 · 35</td><td>问“古德寺在哪站下？知音号是过江轮渡吗？”展开两份出处。86 张双语卡区分公开史料与演示须知。现场 20 问目标答对至少 17 问。</td></tr>
+<tr><td>英文自然 · 25</td><td>直接说 “Could I leave my bags after checkout?” 再追问 “How late can I pick them up?” 核对示例寄存期限为当天晚上八点。</td></tr>
+<tr><td>转人工 · 20</td><td>问“能延迟退房吗？”点「转前台」。员工按编号接入，修改 AI 草稿再发送。转接只带主题和语言，不传历史问答。</td></tr>
+<tr><td>说明完整 · 20</td><td>展示源码、实测记录和五张截图。住客提交两条毛巾，前台接单、处理、完成，住客打分，核对统计页。</td></tr>
+</table>
+<h2>回答和工单如何产生</h2>
+<p>本机 SenseVoice 识别提问，检索候选卡片后由 Kimi K3.1 Pro 流式回答，字幕分段出现，语音分句播放。服务建议只预填，不自动下单。42 张演示卡可由员工更新；44 张公开资料只读，包含武汉市政府的<a href="https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml">开业报道</a>与<a href="https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml">修缮记录</a>。</p>
+<aside>本机演示：安装 Windows Python，运行「启动巴公住客助手.cmd」。比赛现场用「启动比赛语音.cmd」和弹出的 8932 / 8933。云端需配置密钥，语音需本机依赖。本地 172 个标准问法、88 个改写均命中预期卡片；测试集与合成语音不等于实际比赛成绩。</aside>
+<h2>数据边界</h2>
+<p>不要求房号、证件或手机号，不保存录音。过滤后的问题文字及相关资料交给云模型；账号、工单和评价保存在本机。住宿规则为演示示例，没有接入酒店真实派送或预订系统。</p>
+</main><footer><b>BAGONG HOUSE</b>　　 2026.12.18　　 知识增强版 V5.0　　<a href="https://github.com/wangqianhui1314520-oss/bagong-house-concierge">源码与 README.md ↗</a></footer>
+</body></html>

@@ -1,0 +1,194 @@
+[
+  {
+    "expected": "bottled_water",
+    "text": "能再给我两瓶矿泉水吗？"
+  },
+  {
+    "expected": "bottled_water",
+    "text": "Could someone send up some drinking water?"
+  },
+  {
+    "expected": "extra_pillow",
+    "text": "睡觉想多垫个枕头，可以吗"
+  },
+  {
+    "expected": "extra_pillow",
+    "text": "Would you bring a firmer pillow to my room?"
+  },
+  {
+    "expected": "request_status",
+    "text": "怎么知道我的工单现在处理到哪了"
+  },
+  {
+    "expected": "request_status",
+    "text": "Is there a way to check my service history?"
+  },
+  {
+    "expected": "cancel_request",
+    "text": "我不需要了，能撤掉刚提交的工单吗？"
+  },
+  {
+    "expected": "cancel_request",
+    "text": "I tapped the wrong button. Can I cancel my request?"
+  },
+  {
+    "expected": "rate_service",
+    "text": "服务做完了，在哪打分呀？"
+  },
+  {
+    "expected": "rate_service",
+    "text": "Where can I leave feedback on my request?"
+  },
+  {
+    "expected": "guest_account",
+    "text": "住客注册一直不成功怎么办？"
+  },
+  {
+    "expected": "guest_account",
+    "text": "I'm new here. How can I register for an account?"
+  },
+  {
+    "expected": "saved_questions",
+    "text": "我想把这个回答收藏起来"
+  },
+  {
+    "expected": "saved_questions",
+    "text": "How can I bookmark a useful reply?"
+  },
+  {
+    "expected": "toiletries",
+    "text": "牙刷忘带了，哪里拿？"
+  },
+  {
+    "expected": "toiletries",
+    "text": "Do you have a spare toothbrush for me?"
+  },
+  {
+    "expected": "umbrella",
+    "text": "今天下雨，前台能借我一把雨伞吗？"
+  },
+  {
+    "expected": "umbrella",
+    "text": "Is there a spare umbrella I could take out?"
+  },
+  {
+    "expected": "ironing",
+    "text": "有没有办法借个挂烫机熨下西服"
+  },
+  {
+    "expected": "ironing",
+    "text": "Can I borrow an iron before my meeting?"
+  },
+  {
+    "expected": "tongxingli",
+    "text": "附近同兴里有哪些店可以逛"
+  },
+  {
+    "expected": "tongxingli",
+    "text": "Are there any interesting shops in Tongxingli?"
+  },
+  {
+    "expected": "street_museum",
+    "text": "黎黄陂路那个街头博物馆有大门吗"
+  },
+  {
+    "expected": "street_museum",
+    "text": "Is there an entrance to the open-air museum on Lihuangpi Road?"
+  },
+  {
+    "expected": "art_museum",
+    "text": "汉口的武汉美术馆是在哪条路上"
+  },
+  {
+    "expected": "art_museum",
+    "text": "Which address should I use for the art museum in Hankou?"
+  },
+  {
+    "expected": "gude_temple",
+    "text": "从大智路坐地铁去古德寺要怎么走？"
+  },
+  {
+    "expected": "gude_temple",
+    "text": "Which metro station serves Gude Temple?"
+  },
+  {
+    "expected": "zhiyinhao",
+    "text": "在哪个码头可以上知音号？"
+  },
+  {
+    "expected": "zhiyinhao",
+    "text": "Is Zhiyinhao the ferry across the Yangtze?"
+  },
+  {
+    "expected": "xiananfang",
+    "text": "咸安坊到江边能不能顺路看看老厂房"
+  },
+  {
+    "expected": "xiananfang",
+    "text": "Is there a walking route from Xiananfang to the river?"
+  },
+  {
+    "expected": "august_seventh",
+    "text": "八七会议会址的具体地址是什么"
+  },
+  {
+    "expected": "august_seventh",
+    "text": "Where can I visit the August 7th memorial in Hankou?"
+  },
+  {
+    "expected": "yangtze_swim",
+    "text": "江滩附近有横渡长江的展览吗"
+  },
+  {
+    "expected": "yangtze_swim",
+    "text": "What is there to see at the Yangtze River Crossing Museum?"
+  },
+  {
+    "expected": "former_residents",
+    "text": "最早住在这儿的人是干什么工作的？"
+  },
+  {
+    "expected": "former_residents",
+    "text": "Who used to live in this building?"
+  },
+  {
+    "expected": "corner_hall",
+    "text": "楼顶像帽子的那块有什么名字"
+  },
+  {
+    "expected": "corner_hall",
+    "text": "What's the hat on the corner of the building called?"
+  },
+  {
+    "expected": "lobby_corridors",
+    "text": "当年的走廊也有现在这么长吗"
+  },
+  {
+    "expected": "lobby_corridors",
+    "text": "Did the lobby and corridors always look like this?"
+  },
+  {
+    "expected": "entrance_columns",
+    "text": "老楼门柱上那些小石子怎么弄的呀"
+  },
+  {
+    "expected": "entrance_columns",
+    "text": "How were the pillars by the entrance finished?"
+  },
+  {
+    "expected": "window_fittings",
+    "text": "修复用的门窗五金件是从哪里来的"
+  },
+  {
+    "expected": "window_fittings",
+    "text": "How did they replace the window hardware during restoration?"
+  },
+  {
+    "expected": "ceiling_height",
+    "text": "修的时候那么多管线怎么藏起来的"
+  },
+  {
+    "expected": "ceiling_height",
+    "text": "How did they hide the pipes in the old building?"
+  }
+]

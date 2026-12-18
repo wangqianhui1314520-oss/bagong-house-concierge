@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>巴公房子 · 住客助手 | Bagong House</title>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/voice.css"><link rel="stylesheet" href="/account.css">
+<script defer src="/orb.js"></script><script defer src="/mic.js"></script>
+<link rel="stylesheet" href="/tour.css"><script defer src="/tour.js"></script>
+<script defer src="/voice.js"></script><script defer src="/account.js"></script><script defer src="/main.js"></script></head>
+<body>
+<header><div class="brand"><img src="/logo.svg" alt=""><div>巴公房子<small>BAGONG HOUSE</small></div></div>
+<div class="nav"><button id="lang"></button><button id="transfer"></button><button id="account" class="green" aria-haspopup="dialog">登录 / 注册</button></div></header>
+<main class="paper">
+<div class="folio">
+<section class="cover">
+<div class="intro"><div class="eyebrow"><b></b> HANKOU &nbsp;·&nbsp; WUHAN <b></b></div>
+<h1 id="welcome"></h1><p id="sub"></p></div>
+<div class="art"><img alt="巴公房子红砖转角建筑插画 / Illustration of Bagong House" src="/house.svg"><small id="credit"></small></div>
+<button id="story"></button>
+</section>
+<nav id="shortcuts" aria-label="住客服务">
+<button id="services" aria-haspopup="dialog"></button>
+<button id="orders" aria-haspopup="dialog"></button>
+<button id="favorites" aria-haspopup="dialog"></button>
+</nav>
+</div>
+<section class="panel">
+<div class="bar"><h2 id="gtitle"></h2><span class="presence" id="state"></span><button id="reset" class="iconbutton"></button></div>
+<div id="flow" tabindex="0" aria-live="polite"></div>
+<div class="compose">
+<div id="suggest"></div><div id="warning" role="alert"></div>
+<form id="composer" autocomplete="off"><input maxlength="300" autocomplete="off" spellcheck="false" id="entry"><button type="button" id="call"></button><button id="send" type="submit" class="green"></button></form>
+<div id="privacy" class="note"></div></div>
+</section></main>
+<footer><span id="demo"></span><span>WUHAN &nbsp; / &nbsp; 1910</span></footer>
+<dialog id="guestDialog" aria-labelledby="guestTitle">
+<div class="guestHead">
+<div class="guestMark">BAGONG HOUSE</div>
+<h2 id="guestTitle" tabindex="-1"></h2>
+<button id="guestClose" class="iconbutton"></button>
+</div>
+<div id="guestBody"></div>
+<p id="guestError" role="alert"></p>
+</dialog>
+<div id="guestToast" role="status"></div>
+<dialog id="voice" aria-labelledby="voiceTitle">
+<div class="voicehead"><span id="voiceTitle"></span><button id="hangup"></button></div>
+<div class="dial"><canvas aria-hidden="true" id="orb" data-mode="idle"></canvas></div>
+<div class="voicebody">
+<div id="phase" role="status"></div><div id="level" aria-hidden="true"></div>
+<div id="spoken" tabindex="0"><p id="heard" dir="auto"></p><p id="spokenReply" dir="auto"></p></div>
+<div id="voiceService"></div>
+<form id="correct" hidden><input id="draft" maxlength="300" autocomplete="off" spellcheck="false"><button type="submit" id="submitVoice"></button></form>
+<div class="voiceoptions">
+<label><input type="checkbox" id="continuous" checked><span id="continueLabel"></span></label>
+<label><input type="checkbox" id="confirm"><span id="confirmLabel"></span></label>
+</div>
+<div class="voicecontrols"><button id="callDesk"></button><button id="speakNow"></button><button id="endCall"></button></div>
+<div id="voiceHint"></div>
+</div></dialog>
+</body></html>
