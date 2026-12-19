@@ -46,6 +46,18 @@ python -B -X utf8 server.py --no-ai --open
 - 接待中：回复框上方「语音输入」把话转成文字填入输入框（不自动发送），「朗读草稿」和住客消息旁的「朗读」用贾维斯音色读出。
 - 语音识别与合成都在本机完成，音频不外发；员工端的 `/asr`、`/tts`、`/ask` 必须员工登录，内容仍过敏感词检查，证件、号码、密钥会被拒绝。
 
+## 本地模型权重（不在仓库里）
+
+仓库不含模型权重（`.gitignore` 里的 `model/` 规则），权重放在 Release：
+<https://github.com/wangqianhui1314520-oss/bagong-house-concierge/releases/tag/v5.1-model>
+
+1. 下载 `bagong-model-v5.zip`（约 559 MB），解压到项目根目录，得到 `model/models/qwen.gguf`、`model/runtime/`、`model/licenses/`。
+   - 直链：<https://github.com/wangqianhui1314520-oss/bagong-house-concierge/releases/download/v5.1-model/bagong-model-v5.zip>
+   - SHA-256：`3611549f09859e94089e50a808d121d5908e4f84533fcd4d7f615d586dd075d2`
+2. 或者把环境变量 `BAGONG_MODEL_DIR` 指向已有的模型目录（目录内需有 `models/qwen.gguf` 与 `runtime/`）。
+
+不下载也能运行：内置双语知识卡加云端 Kimi 即可工作，本地 Qwen 只是云端不可用时的备援。权重压缩包内含 Qwen（Apache-2.0）与 llama.cpp（MIT）的许可文件。
+
 ## 知识库与验证方法
 
 [知识库](data/knowledge.json)按入住、设施、周边、交通、历史分组。公开卡附中英文来源名和原文链接；[来源索引](交付资料/知识来源.md)按原文合并，便于查证。酒店服务和账号卡描述演示规则，不代表酒店正式政策。前台可按“我的工单在哪儿”等口语关键词查卡。
