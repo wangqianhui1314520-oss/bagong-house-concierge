@@ -4,7 +4,7 @@ cards=engine.CARDS
 def public(c):return {k:v for k,v in c.items() if k!='queries'}
 def status(desk):
     cloud=kimi.configured()
-    out={'app':'bagong32','version':'5.0','accounts':True,'stream':not desk,'voice':voice.status() if not desk else {},'desk':desk,'ai':cloud or engine.online(),
+    out={'app':'bagong32','version':'5.0','accounts':True,'stream':not desk,'voice':voice.status(),'desk':desk,'ai':cloud or engine.online(),
         'model':kimi.MODEL if cloud else ('Qwen' if engine.online() else 'lookup'),
         'cloud':cloud,'local':engine.online(),'count':len(cards)}
     if desk:out['metrics']=kimi.status()

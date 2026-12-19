@@ -28,7 +28,9 @@ for q,k in [('那最晚几点取？','luggage'),('How late can I pick it up?','l
 post('/asr',b'0'*640002,code=413).close()
 post('/asr',bytes(32000),code=422).close()
 post('/asr',bytes(32000),origin='https://invalid.example',code=403).close()
-post('/tts',{'text':'Test'},desk=True,code=404).close()
+# Desk voice exists but is staff-only: unsigned desk calls are refused, guest-only routes stay closed.
+post('/tts',{'text':'Test'},desk=True,code=401).close()
+post('/asr',bytes(32000),desk=True,code=401).close()
 post('/stream',{'text':'Test'},desk=True,code=404).close()
 print('PASS privacy, previous topic, homophones, silence, size, origin and desk isolation')
 for lang,q in [('zh','早餐几点开始？'),('en','What time is breakfast?')]:

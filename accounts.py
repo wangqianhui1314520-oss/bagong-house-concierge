@@ -102,6 +102,13 @@ def normalize_name(s,role='guest'):
 def needs_setup(db):
     return not db.execute("SELECT 1 FROM users WHERE role='staff' LIMIT 1").fetchone()
 
+def staff_online(port):
+    """Whether a signed-in front-desk session is live on that desk port. Presence only, no identity."""
+    with connection() as db:
+        return db.execute("SELECT 1 FROM sessions s JOIN users u ON u.id=s.uid "
+                          "WHERE u.role='staff' AND s.port=? AND s.expires>? LIMIT 1",
+                          (port,int(time.time()))).fetchone() is not None
+
 def setup_code():
     # Generated only by an explicit local command. Nothing serves this through HTTP.
     with connection(True) as db:

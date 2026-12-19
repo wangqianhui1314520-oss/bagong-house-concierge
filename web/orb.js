@@ -12,7 +12,8 @@
     idle:     { speed: 1,   color: '#57dfff' },
     waiting:  { speed: 1.3, color: '#ffbf68' },
     active:   { speed: 1.5, color: '#59ffce' },
-    thinking: { speed: 2.2, color: '#93aaff' }
+    thinking: { speed: 2.2, color: '#93aaff' },
+    speaking: { speed: 1.9, color: '#7dffb2' }
   };
 
   // Fixed distribution: focus, resizing and mode changes never reshuffle the globe.
@@ -99,6 +100,8 @@
   function sphere(t, color) {
     ctx.save();
     ctx.translate(0, 1.75 * sin(t * 1.18));
+    const pulse = 1 + 0.06 * level;
+    ctx.scale(pulse, pulse);
     const shell = ctx.createRadialGradient(0, 0, 0, 0, 0, 128);
     shell.addColorStop(0, '#09518362');
     shell.addColorStop(0.53, '#06265189');
@@ -123,7 +126,7 @@
     for (const p of points) {
       project(p);
       const s = p.size * (1.15 + 0.23 * p.depth);
-      ctx.globalAlpha = 0.16 + lit(p.depth) * (0.63 - 0.25 * p.depth);
+      ctx.globalAlpha = Math.min(1, (0.16 + lit(p.depth) * (0.63 - 0.25 * p.depth)) * (1 + 0.4 * level));
       ctx.fillRect(p.u - s / 2, p.v - s / 2, s, s);
     }
     for (const b of nodes) project(b);
@@ -158,11 +161,13 @@
     ctx.fill();
   }
 
-  let t = 0, previous = 0, frame = 0, visible = true;
+  let t = 0, previous = 0, frame = 0, visible = true, level = 0;
   function draw(now) {
     frame = 0;
     const mode = modes[canvas.dataset.mode] || modes.idle;
-    if (previous) t += Math.min(0.08, (now - previous) / 1000) * mode.speed;
+    // Voice level (0–1) from data-level: speeds the globe up and swells the particles while speaking.
+    level = Math.min(1, Math.max(0, parseFloat(canvas.dataset.level) || 0));
+    if (previous) t += Math.min(0.08, (now - previous) / 1000) * mode.speed * (1 + 0.9 * level);
     previous = now;
     const { width, height } = canvas;
     const scale = Math.min(width, height) / 300;

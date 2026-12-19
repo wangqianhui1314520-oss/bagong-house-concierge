@@ -136,6 +136,7 @@ function makeVoice(){
   if(read?.speaker===speaker){if(!ok)warn(playError());stopReplay()}
  }
  function level(v){
+  $('orb').dataset.level=v.toFixed(2);
   for(let i=0;i<bars.length;i++){
    const a=1-Math.abs(i-11)/13;
    bars[i].style.height=(3+22*v*a*(.7+.3*Math.sin(i*5+performance.now()/75)))+'px'
@@ -144,7 +145,7 @@ function makeVoice(){
  function setPhase(tag,title){
   phase=dialog.dataset.phase=tag;
   $('phase').textContent=title;
-  $('orb').dataset.mode=({listen:'active',thinking:'thinking',play:'idle',wait:'waiting',check:'waiting'})[tag]||'idle';
+  $('orb').dataset.mode=({listen:'active',thinking:'thinking',play:'speaking',wait:'waiting',check:'waiting'})[tag]||'idle';
   level(0);
   $('correct').hidden=tag!=='check';
   $('spoken').hidden=tag==='check';

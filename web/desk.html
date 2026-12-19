@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>前台工作台 · 巴公房子</title><link rel="icon" href="/logo.svg">
 <link rel="stylesheet" href="/desk.css"><link rel="stylesheet" href="/staff.css">
-<script defer src="/orb.js"></script><script defer src="/desk.js"></script><script defer src="/staff.js"></script></head>
+<script defer src="/orb.js"></script><script defer src="/mic.js"></script><script defer src="/voice.js"></script><script defer src="/desk.js"></script><script defer src="/staff.js"></script><script defer src="/deskvoice.js"></script></head>
 <body>
 <header>
  <div class="brand"><img alt="" src="/logo.svg"><div>巴公房子<small>BAGONG HOUSE</small></div></div>
@@ -63,6 +63,14 @@
    <div class="orbits" id="orbHome"></div>
    <div class="idleText"><h1 id="standby">前台就绪</h1><p id="guide">等待住客转接，收到请求后在此回复。</p></div>
    <a href="http://127.0.0.1:8832/" id="try" class="outline" target="_blank" rel="noopener">打开住客页 <i data-i="link"></i></a>
+   <div id="voiceChat">
+    <div class="vcRow">
+     <button id="idleMic" type="button" aria-pressed="false"><i data-i="mic"></i><span id="idleMicLabel">和贾维斯对话</span></button>
+     <form id="idleAsk" autocomplete="off"><input id="idleEntry" maxlength="300" aria-label="向贾维斯提问" placeholder="没有麦克风？也可以直接打字问"><button type="submit" class="outline">提问</button></form>
+    </div>
+    <span id="idleVoiceState" class="signal wait"></span>
+    <div id="idleAnswer" hidden><p id="idleHeard"></p><p id="idleReply"></p></div>
+   </div>
    <div class="markers"><span>01</span><span>02</span><span>03</span><span>04</span></div>
   </div>
   <div id="chat" hidden>
@@ -72,7 +80,7 @@
    </div>
    <div id="flow" aria-live="polite"></div>
    <div class="compose">
-    <div id="tools"><button id="generate"><i data-i="spark"></i><span id="genlabel">AI 拟答</span></button><button id="welcome">问候语</button><button id="hold">请稍候</button></div>
+    <div id="tools"><button id="generate"><i data-i="spark"></i><span id="genlabel">AI 拟答</span></button><button id="welcome">问候语</button><button id="hold">请稍候</button><button id="mic" type="button" aria-pressed="false"><i data-i="mic"></i><span id="micLabel">语音输入</span></button><button id="speak" type="button" aria-pressed="false"><i data-i="sound"></i><span id="speakLabel">朗读草稿</span></button></div>
     <div id="draftnote"></div>
     <form id="reply"><textarea id="entry" maxlength="300" rows="3" aria-label="前台回复" placeholder="输入回复，勿索要任何证件或电话…" autocomplete="off"></textarea><div><span>Enter 发送 · Shift + Enter 换行</span><button type="submit" class="solid" id="send">发送 <i data-i="send"></i></button></div></form>
    </div>

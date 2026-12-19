@@ -61,11 +61,13 @@ h2 em{margin-left:auto;font:14px var(--mono);color:var(--muted);letter-spacing:.
 .stats{border-top:1px solid var(--line);padding-top:13px;justify-content:space-between;font-size:12px;color:var(--muted)}
 .stats b{display:block;font:15px/1.7 var(--mono);color:#def4ff}
 #core{background:radial-gradient(ellipse at 50% 40%,#0b304390,#06131c88 48%,#05101ec9);border-color:#83d3ff24}
-#idle{display:flex;height:100%;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.7vh,35px);text-align:center;background-image:radial-gradient(#6ad5ff24 1px,transparent 1px);background-size:26px 26px;isolation:isolate}
+#idle{display:flex;height:100%;min-height:0;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(8px,1.6vh,20px);text-align:center;overflow:auto;padding:8px 0;background-image:radial-gradient(#6ad5ff24 1px,transparent 1px);background-size:26px 26px;isolation:isolate}
 #idle:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#2caff329,transparent 57%);z-index:-1}
 #coreLabel{font:11px var(--mono);color:#a4d9ed;letter-spacing:.22em;display:flex;align-items:center;gap:14px}
 #coreLabel b{height:1px;width:30px;background:#66c4ee6b}
-.orbits{width:min(80%,43vh,485px);aspect-ratio:1;position:relative}
+.orbits{width:min(80%,28vh,340px);aspect-ratio:1;position:relative}
+/* 有回答时把粒子球收小一号，保证输入框和回答在同一屏内看得全 */
+#idle:has(#idleAnswer:not([hidden])) .orbits{width:min(80%,20vh,260px)}
 #orb{display:block;width:100%;height:auto;aspect-ratio:1}
 .idleText h1{font-weight:400;letter-spacing:.16em;font-size:28px}
 .idleText p{color:#a0bece;margin-top:6px;font-size:14px}
@@ -131,3 +133,19 @@ dialog::backdrop{background:#02080ebb}
 @media(max-width:1130px){body{padding:0 14px}.box{border-radius:12px}.queue,.library,.engine{padding:16px 12px}.title span,#date{display:none}main{grid-template-columns:238px 1fr 264px}.compose{padding:12px}#mini{gap:8px;padding:8px}#miniOrb{width:88px}#filters button{padding:4px}.nav{gap:12px}}
 @media(max-height:720px){.orbits{width:260px}.engine{padding:12px}#model{margin:6px 0}.bar{padding:13px 20px}.compose{padding:9px 15px}textarea{height:50px}}
 @media(max-width:905px){body{height:auto;padding:0 14px}main{grid-template-columns:1fr;grid-template-rows:auto auto auto}.clock,.title,#full,.engine,#mini{display:none}.brand{font-size:18px}.brand img{height:35px}.brand small{font-size:8px}.signal{font-size:12px}.left{height:auto}.queue{padding:12px}.queue h2{font-size:14px}#filters{position:absolute;right:10px;top:8px;padding:0;border:none;gap:6px}#count{display:none}#tickets{display:flex;gap:9px;min-height:45px}.ticket{min-width:205px;max-width:230px;padding:6px 12px;margin:0}.ticket span:last-child,.empty svg{display:none}.ticket p{margin:2px 0}.empty{height:auto;width:100%}#core{height:clamp(480px,68dvh,690px)}.library{height:540px;flex:auto}.orbits{width:min(260px,70%,32vh)}#flow{padding:14px}.idleText h1{font-size:24px}#coreLabel{font-size:10px}footer span{font-size:10px}#gtitle{font-size:17px}.bar{padding:15px}.nav{font-size:12px}.nav a{gap:2px}#filters button{font-size:12px}#topic{max-width:210px}#accept{padding:6px 10px;flex-shrink:0}}
+/* 前台语音：麦克风听写、朗读草稿、住客消息旁的朗读按钮 */
+#mic[aria-pressed="true"],#speak[aria-pressed="true"],#idleMic[aria-pressed="true"]{color:var(--good);text-shadow:0 0 12px #67ebcd85}
+.msg .readMsg{margin-top:7px;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--cyan)}
+.msg .readMsg:hover{color:#fff}
+/* 前台就绪：直接和贾维斯语音对话 */
+#voiceChat{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(580px,92%)}
+.vcRow{display:flex;align-items:center;gap:8px;width:100%}
+#idleMic{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--cyan);font-size:14px;flex-shrink:0}
+#idleMic:hover{color:#fff}
+#idleVoiceState{min-height:18px;font-size:13px}
+#idleAsk{display:flex;gap:8px;flex:1;min-width:0}
+#idleAsk input{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#06141f;color:var(--text)}
+#idleAsk button{height:40px;padding:0 16px;border:1px solid var(--line);border-radius:10px;color:var(--cyan);flex-shrink:0}
+#idleAnswer{width:100%;border:1px solid var(--line);border-radius:12px;padding:8px 14px;text-align:left;background:#06141faa;max-height:16vh;overflow:auto}
+#idleHeard{color:var(--muted);font-size:13px}
+#idleReply{color:var(--text);font-size:14px;margin-top:4px;overflow-wrap:anywhere}

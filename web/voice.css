@@ -1,6 +1,12 @@
 [hidden]{display:none!important}
-#call{flex-shrink:0;color:#225045;border:1px solid #cddfd5;background:#ebf4ed;height:40px;padding:0 14px;border-radius:11px;font-size:14px;font-weight:600;gap:7px}
-#call:hover{background:#d8eadf;border-color:#adcdb7}
+.voicecta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+#heroMic{display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--mic-line);background:var(--mic-bg);color:var(--mic-ink);font-size:15px;font-weight:600;cursor:pointer}
+#heroMic:hover{background:var(--mic-hover-bg);border-color:var(--mic-hover-line)}
+#heroMic svg{width:20px;height:20px;stroke-width:2}
+#heroMic:disabled{opacity:.55;cursor:not-allowed}
+#voiceCta .presence{font-size:12px}
+#call{flex-shrink:0;color:var(--mic-ink);border:1px solid var(--mic-line);background:var(--mic-bg);height:40px;padding:0 14px;border-radius:11px;font-size:14px;font-weight:600;gap:7px}
+#call:hover{background:var(--mic-hover-bg);border-color:var(--mic-hover-line)}
 #call svg{stroke-width:2}
 .read{border:0;color:var(--green);gap:4px;font-size:12px;flex-shrink:0}
 .read:hover{color:var(--rust)}

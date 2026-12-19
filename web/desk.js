@@ -12,13 +12,15 @@ const icons={
  book:'M12 6c-3-2-6-2-10-2v14q7-1 10 2 3-3 10-2V4q-7 0-10 2ZM12 6v14',
  search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',send:'M3 4l18 8L3 20l3-8ZM6 12h14',
  shield:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5ZM8 12l3 3 5-6',
- box:'M4 8 12 4l8 4v10l-8 4-8-4ZM4 8l8 4 8-4m-8 4v10M8 6l8 4'
+ box:'M4 8 12 4l8 4v10l-8 4-8-4ZM4 8l8 4 8-4m-8 4v10M8 6l8 4',
+ mic:'M8 6a4 4 0 0 1 8 0v6a4 4 0 1 1-8 0ZM5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6',
+ sound:'M3 9h4l5-5v16l-5-5H3ZM16 8c2 2 2 6 0 8M19 5c4 4 4 10 0 14'
 };
 function vector(k){const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',icons[k]);s.append(p);return s}
 document.querySelectorAll('[data-i]').forEach(n=>n.append(vector(n.dataset.i)));
 $('guest').href=$('try').href=location.protocol+'//'+location.hostname+':'+(Number(location.port)-1)+'/';
 const entry=$('entry'),kb=$('kb'),flow=$('flow'),tickets=$('tickets');
-let rows=[],cur=null,filter='all',cat='all',cards=[],last='',thinking='',cloud=false,fetching=false,sending=false,online=false,toastTimer,confirmCode;
+let rows=[],cur=null,filter='all',cat='all',cards=[],last='',thinking='',cloud=false,fetching=false,sending=false,online=false,toastTimer,confirmCode,voicePhase='';
 const drafts=new Map(),categories={all:'全部',stay:'入住',amenities:'设施',nearby:'周边',travel:'交通',history:'历史'};
 const pad=x=>String(x).padStart(2,'0'),age=t=>Math.max(0,Math.floor(Date.now()/1000-t)),timer=t=>pad(Math.floor(age(t)/60))+':'+pad(age(t)%60);
 function tick(){
@@ -30,7 +32,7 @@ function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(
 function mode(){
  const pending=rows.some(t=>t.status==='waiting');
  const gen=!!thinking&&cur?.code===thinking;
- $('orb').dataset.mode=gen?'thinking':pending?'waiting':cur?'active':'idle';
+ $('orb').dataset.mode=voicePhase==='speak'?'speaking':voicePhase==='listen'?'active':(voicePhase==='asr'||voicePhase==='ask')?'thinking':(gen?'thinking':pending?'waiting':cur?'active':'idle');
  $('generate').disabled=gen||!!thinking||!cur?.topicId;
  $('genlabel').textContent=gen?'正在拟答…':(cloud?'AI 拟答':'引用资料');
  $('generate').title=cur?.topicId?'只使用转交主题，不上传人工消息；拟答不会自动发送。':'此会话没有主题，请在知识库选择资料。';
@@ -85,7 +87,13 @@ function select(t){
  for(const m of t.messages){
   const who=make('div','who'+(m.desk?' me':''),m.desk?'前台 · 人工':'住客 '+t.number);
   who.append(make('span','',new Date(m.time*1000).toLocaleTimeString('zh-CN',{hour12:false})));
-  flow.append(who,make('div',m.desk?'msg mine':'msg',m.message))
+  const msg=make('div',m.desk?'msg mine':'msg',m.message);
+  if(!m.desk){
+   const b=make('button','readMsg','朗读');b.type='button';
+   b.onclick=()=>window.deskVoice&&window.deskVoice.read(m.message,t.language==='EN'?'en':'zh');
+   msg.append(b)
+  }
+  flow.append(who,msg)
  }
  if(bottom)flow.scrollTop=flow.scrollHeight
 }

@@ -82,6 +82,8 @@ function makeGuest(){
    slow_down:L('操作过于频繁，请稍后再试。','Too many attempts. Please wait a moment.'),
    unauthorized:L('登录已失效，请重新登录。','Your session has ended. Sign in again.'),
    invalid:L('请检查填写内容后重试。','Please check your entries and try again.'),
+   empty:L('请先输入内容再发送。','Please type something before sending.'),
+   too_long:L('内容太长了，请缩短到 300 字以内再试。','That message is too long. Please keep it within 300 characters.'),
    conflict:L('工单状态已变化，请查看最新进度。','Request updated. Check its latest status.')
   })[code]||L('连接中断，请检查网络后重试。','Connection interrupted. Check your network and try again.')
  }
@@ -248,6 +250,13 @@ function makeGuest(){
    b.setAttribute('aria-pressed',k===languageNow());lang.append(b)
   }
   row.append(lang);body.append(row);
+  const look=el('div','guestMenu',L('外观','Appearance')),theme=el('div','switcher');
+  look.prepend(icon(window.themeNow()==='dark'?'moon':'sun'));
+  for(const k of ['light','dark']){
+   const b=action('prefer-'+k,k==='dark'?L('深色','Dark'):L('浅色','Light'),()=>window.setTheme(k));
+   b.setAttribute('aria-pressed',k===window.themeNow());theme.append(b)
+  }
+  look.append(theme);body.append(look);
   const out=action('logout',L('退出登录','Sign out'),()=>{
    write('auth/logout',{},()=>{
     clearAccount();toast(L('已退出登录，本机对话已清除。','Signed out. This conversation was cleared.'))
@@ -255,6 +264,9 @@ function makeGuest(){
   },'outline');
   out.prepend(icon('logout'));body.append(out)
  }
+ document.addEventListener('themechange',()=>{
+  for(const k of ['light','dark']){const b=$('prefer-'+k);if(b)b.setAttribute('aria-pressed',k===window.themeNow())}
+ });
  function mark(b,t){
   const saved=!!user?.favorites.includes(t.id);
   b.setAttribute('aria-pressed',saved);

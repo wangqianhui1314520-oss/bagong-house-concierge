@@ -6,6 +6,7 @@ const errors={
  weak_password:'密码须为 8–128 位，请选择不易猜测的密码。',
  taken:'账号已被使用。',credentials:'员工账号或密码不正确。',slow_down:'尝试次数过多，请稍后重试。',
  invalid:'内容有误，请核对后重试。',unauthorized:'登录已失效，请重新登录。',setup_closed:'前台已初始化，请登录。',
+ empty:'请先输入内容再发送。',too_long:'内容太长了，请缩短到 300 字以内再试。',
  blocked:'请删除证件、号码或密钥等敏感内容。',conflict:'记录已更新，请刷新后重试。'
 };
 const offline='暂时无法连接服务，请检查本机服务后重试。';

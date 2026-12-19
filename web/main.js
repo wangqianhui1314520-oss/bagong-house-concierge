@@ -18,17 +18,27 @@ const paths={
  star:'M11 2q0 9-9 10 9 1 9 10 0-9 9-10-9-1-9-10ZM19 2v5m-2.5-2.5h5',
  shield:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5ZM8 12l3 3 5-6',
  book:'M12 6c-3-2-6-2-10-2v14q7-1 10 2 3-3 10-2V4q-7 0-10 2ZM12 6v14',
- link:'M13 4h7v7M20 4 10 14m0-9H4v15h15v-6'
+ link:'M13 4h7v7M20 4 10 14m0-9H4v15h15v-6',
+ chat:'M4 5h16v11H9l-5 4V5Z',
+ sun:'M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+ moon:'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z'
 };
 function icon(k){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',paths[k]);s.append(p);return s}
 function el(tag,cls='',txt=''){const n=document.createElement(tag);n.className=cls;n.textContent=txt;return n}
 function btn(text,fn,cls=''){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
 function label(n,name){n.title=name;n.setAttribute('aria-label',name)}
 let model='',cloud=false,generation=0,ongoing=null;
-let en=false,ai=false,busy=false,filter='',topics=[],historyLog=[],previous='',ticket=null,queue=[],lastQueue='';
+let en=false,ai=false,busy=false,filter='',topics=[],historyLog=[],previous='',ticket=null,queue=[],lastQueue='',deskReady=false;
 const L=(zh,eng)=>en?eng:zh;
 function warn(msg=''){$('warning').textContent=msg}
-function showError(e){warn(e.message==='blocked'?L('请删除密码、证件信息、长号码或邮箱后重试。','Please remove passwords, ID details, long numbers or email addresses.'):L('连接未完成，请稍后重试。','Couldn’t connect. Please try again.'))}
+function errorText(code){
+ if(code==='blocked')return L('请删除密码、证件信息、长号码或邮箱后重试。','Please remove passwords, ID details, long numbers or email addresses.');
+ if(code==='too_long')return L('内容太长了，请缩短到 300 字以内再试。','That message is too long. Please keep it within 300 characters.');
+ if(code==='empty')return L('请先输入内容再发送。','Please type something before sending.');
+ if(code==='slow_down')return L('操作太频繁，请稍等片刻再试。','Too many requests. Please wait a moment and try again.');
+ return L('连接未完成，请稍后重试。','Couldn’t connect. Please try again.');
+}
+function showError(e){warn(errorText(e&&e.message))}
 async function request(route,data,account,signal){
  const headers=account==null?{}:{'X-Account':String(account)};
  const options={headers,cache:'no-store',signal};
@@ -47,7 +57,7 @@ function isPrivate(s){
 const flow=$('flow'),input=$('entry'),suggestions=$('suggest'),state=$('state');
 const voice=makeVoice(),guest=makeGuest();
 $('send').append(icon('send'));
-function lock(v){busy=v;$('call').disabled=v;$('send').disabled=v;input.disabled=v;if(!desk){$('transfer').disabled=v&&!pending();$('reset').disabled=false;$('story').disabled=v||!!ticket}}
+function lock(v){busy=v;$('call').disabled=v;$('send').disabled=v;input.disabled=v;if($('heroMic'))$('heroMic').disabled=v;if(!desk){$('transfer').disabled=v&&!pending();$('reset').disabled=false;$('story').disabled=v||!!ticket}}
 function bubble(text,mine=false){const b=el('div',mine?'msg mine':'msg',text);flow.append(b);return b}
 function info(txt){flow.append(el('div','info',txt))}
 function bottom(){flow.scrollTop=flow.scrollHeight}
@@ -56,16 +66,31 @@ function status(){
  state.textContent=ticket?(ticket.status==='active'?L('已接入','Connected'):L('等待接入','Waiting')):(cloud?(pending()?L('Kimi · 正在思考','Kimi · Thinking'):'Kimi K3.1 Pro'):(ai?L('千问 · 本地运行','Qwen · Local'):L('资料检索','Guide only')));
  state.classList.toggle('wait',ticket?ticket.status!=='active':!ai)
 }
+// 前台就绪后，住客页顶部出现麦克风：点开就是同一个贾维斯语音对话（本机识别 + Kimi 回答 + 粒子球）。
+function voiceCta(){
+ const cta=$('voiceCta');if(!cta)return;
+ cta.hidden=!deskReady||!!ticket;
+ const b=$('heroMic');
+ b.disabled=busy;
+ b.replaceChildren(icon('mic'),el('span','',L('和贾维斯语音对话','Talk with Jarvis')));
+ label(b,L('开始语音对话','Start a voice chat'));
+ $('deskState').textContent=deskReady?L('前台在线 · 可直接开口问','Front desk online · Just speak'):''
+}
 function shell(){
  voice.labels();
  guest.labels();
  document.documentElement.lang=en?'en':'zh-CN';
- $('lang').replaceChildren(icon('globe'),L('English','中文'));
- $('transfer').replaceChildren(icon('bell'),ticket?L('结束人工','End chat'):L('转前台','Front desk'));
+ $('home').replaceChildren(icon('chat'),el('span','',L('问答助手','Guest guide')));
+ $('lang').replaceChildren(icon('globe'),el('span','',L('English','中文')));
+ const dark=window.themeNow()==='dark';
+ $('theme').replaceChildren(icon(dark?'sun':'moon'));
+ $('theme').setAttribute('aria-pressed',dark);
+ label($('theme'),dark?L('切换到浅色','Switch to light theme'):L('切换到深色','Switch to dark theme'));
+ $('transfer').replaceChildren(icon('bell'),el('span','',ticket?L('结束人工','End chat'):L('转前台','Front desk')));
  $('welcome').textContent=L('住进老汉口','Welcome to Hankou');
  $('sub').textContent=L('从红砖转角，开始今天的漫步。','Your stay starts at the red-brick corner.');
  $('credit').textContent=L('AI 辅助绘制','AI-assisted illustration');
- $('story').replaceChildren(L('老楼语音导览','Audio tour'),icon('sound'));
+ $('story').replaceChildren(icon('sound'),el('span','',L('老楼语音导览','Audio tour')));
  $('story').disabled=busy||!!ticket;
  $('gtitle').textContent=ticket?L('前台对话','Front desk'):L('住客助手','Guest guide');
  $('reset').replaceChildren(icon('reset'));$('reset').hidden=!!ticket;
@@ -74,7 +99,7 @@ function shell(){
  label(input,ticket?L('给前台留言','Message the front desk'):L('输入问题','Ask a question'));
  $('privacy').replaceChildren(icon('shield'),cloud&&!ticket?L('语音在本机识别，问题文字发给 Kimi。请勿透露个人信息。','Local audio. Text goes to Kimi. Don’t share personal details.'):L('请勿输入姓名、房号、证件、电话等个人信息','Please don’t share names, room numbers, ID or contact details.'));
  $('demo').textContent=L('比赛演示 · 住宿须知为自拟示例，非酒店实际承诺。','Demo only. Sample policies, not official hotel terms.');
- status()
+ status();voiceCta()
 }
 const cats={stay:['入住','Stay'],amenities:['设施','Facilities'],nearby:['周边','Nearby'],travel:['交通','Transit'],history:['历史','History']};
 function guide(){
@@ -123,7 +148,7 @@ function answer(turn){
   }
   return
  }
- if(r.failed){info(L('查询失败，请重试。','Couldn’t load the guide. Please try again.'));return}
+ if(r.failed){info(errorText(r.reason));return}
  const english=turn.translation??(r.lang==='en');
  const generated=r.provider==='kimi-k3.1-pro'&&r.answer&&english===(r.lang==='en');
  if(generated){
@@ -248,7 +273,7 @@ async function ask(text,speech=null){
   },ongoing.signal);
   if(nonce!==generation)return;
   turn.reply=reply;previous=reply.cards.at(-1)?.id||'';return reply;
- }catch(e){if(nonce===generation){turn.reply={failed:true};showError(e)}}
+ }catch(e){if(nonce===generation){turn.reply={failed:true,reason:e&&e.message};showError(e)}}
  finally{if(nonce===generation){ongoing=null;lock(false);render();if(!speech&&innerWidth>820)input.focus()}}
 }
 function cancelPending(){
@@ -300,12 +325,17 @@ $('composer').onsubmit=async e=>{
 };
 async function updateStatus(){
  const data=await request('status');
- ({ai,cloud,model}=data);voice.update(data.voice)
+ ({ai,cloud,model}=data);voice.update(data.voice);
+ deskReady=!!data.deskReady;voiceCta();
 }
 async function init(){
  {
   $('lang').onclick=()=>guest.setLang(en?'zh':'en');
+  $('theme').onclick=()=>window.toggleTheme();
+  document.addEventListener('themechange',shell);
+  $('home').onclick=reset;
   $('story').onclick=()=>window.openTour();$('reset').onclick=reset;$('transfer').onclick=handoff;
+  if($('heroMic'))$('heroMic').onclick=()=>$('call').click();
   render();guest.init();
   try{topics=await request('topics');await updateStatus()}catch(e){showError(e)}
   render();setInterval(async()=>{try{await updateStatus()}catch{ai=false}if(!ticket)status()},15000)

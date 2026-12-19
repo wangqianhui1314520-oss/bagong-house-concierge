@@ -1,36 +1,49 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>巴公房子 · 住客助手 | Bagong House</title>
+<script src="/theme.js"></script>
 <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/voice.css"><link rel="stylesheet" href="/account.css">
 <script defer src="/orb.js"></script><script defer src="/mic.js"></script>
 <link rel="stylesheet" href="/tour.css"><script defer src="/tour.js"></script>
 <script defer src="/voice.js"></script><script defer src="/account.js"></script><script defer src="/main.js"></script></head>
 <body>
-<header><div class="brand"><img src="/logo.svg" alt=""><div>巴公房子<small>BAGONG HOUSE</small></div></div>
-<div class="nav"><button id="lang"></button><button id="transfer"></button><button id="account" class="green" aria-haspopup="dialog">登录 / 注册</button></div></header>
-<main class="paper">
-<div class="folio">
-<section class="cover">
-<div class="intro"><div class="eyebrow"><b></b> HANKOU &nbsp;·&nbsp; WUHAN <b></b></div>
-<h1 id="welcome"></h1><p id="sub"></p></div>
-<div class="art"><img alt="巴公房子红砖转角建筑插画 / Illustration of Bagong House" src="/house.svg"><small id="credit"></small></div>
-<button id="story"></button>
-</section>
-<nav id="shortcuts" aria-label="住客服务">
-<button id="services" aria-haspopup="dialog"></button>
-<button id="orders" aria-haspopup="dialog"></button>
-<button id="favorites" aria-haspopup="dialog"></button>
-</nav>
+<div class="app">
+<aside class="side">
+<div class="brand"><img src="/logo.svg" alt=""><div>巴公房子<small>BAGONG HOUSE</small></div></div>
+<nav class="nav-main" aria-label="住客导航">
+<button id="home" class="navitem active" type="button"></button>
+<button id="story" class="navitem" type="button"></button>
+<div id="shortcuts" class="nav-group">
+<button id="services" class="navitem" type="button" aria-haspopup="dialog"></button>
+<button id="orders" class="navitem" type="button" aria-haspopup="dialog"></button>
+<button id="favorites" class="navitem" type="button" aria-haspopup="dialog"></button>
 </div>
+</nav>
+<div class="nav-util">
+<button id="transfer" class="navitem util-transfer" type="button"></button>
+<button id="account" class="navitem util-account green" type="button" aria-haspopup="dialog"></button>
+<button id="lang" class="navitem util-lang" type="button"></button>
+<button id="theme" class="navitem util-theme" type="button"></button>
+</div>
+</aside>
+<div class="main">
+<section class="banner">
+<div class="intro"><div class="eyebrow"><b></b> HANKOU &nbsp;·&nbsp; WUHAN <b></b></div><h1 id="welcome"></h1><p id="sub"></p>
+<div class="voicecta" id="voiceCta" hidden><button id="heroMic" type="button"></button><span class="presence" id="deskState"></span></div></div>
+<div class="art"><img alt="巴公房子红砖转角建筑插画 / Illustration of Bagong House" src="/house.svg"><small id="credit"></small></div>
+</section>
 <section class="panel">
-<div class="bar"><h2 id="gtitle"></h2><span class="presence" id="state"></span><button id="reset" class="iconbutton"></button></div>
+<div class="bar"><h2 id="gtitle"></h2><span class="presence" id="state"></span><button id="reset" class="iconbutton" type="button"></button></div>
 <div id="flow" tabindex="0" aria-live="polite"></div>
 <div class="compose">
 <div id="suggest"></div><div id="warning" role="alert"></div>
 <form id="composer" autocomplete="off"><input maxlength="300" autocomplete="off" spellcheck="false" id="entry"><button type="button" id="call"></button><button id="send" type="submit" class="green"></button></form>
-<div id="privacy" class="note"></div></div>
-</section></main>
+<div id="privacy" class="note"></div>
+</div>
+</section>
 <footer><span id="demo"></span><span>WUHAN &nbsp; / &nbsp; 1910</span></footer>
+</div>
+</div>
 <dialog id="guestDialog" aria-labelledby="guestTitle">
 <div class="guestHead">
 <div class="guestMark">BAGONG HOUSE</div>

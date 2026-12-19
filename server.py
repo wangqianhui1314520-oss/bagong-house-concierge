@@ -32,9 +32,12 @@ class Error(Exception):
 
 def clean(data,limit=300):
     text=data.get('text','')
-    if not isinstance(text,str) or not 1<=len(text.strip())<=limit: raise Error()
+    if not isinstance(text,str): raise Error()
+    stripped=text.strip()
+    if not stripped: raise Error(400,'empty')
+    if len(stripped)>limit: raise Error(400,'too_long')
     if engine.sensitive(text) or kimi.block(text): raise Error(422,'blocked')
-    return text.strip()
+    return stripped
 
 def narration(data):
     text=data.get('text')
@@ -49,6 +52,13 @@ def narration(data):
         def clock(m):return str(int(m[1]))+'点'+(str(int(m[2]))+'分' if int(m[2]) else '')
         text=re.sub(r'(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?!\d)',clock,text)
         text=re.sub(r'(?<=[点分])\s*[-–—~]\s*(?=\d+点)','到',text)
+    return text.strip()
+
+def staff_narration(data):
+    """Front-desk read-aloud: staff text, still refused when it carries private details or keys."""
+    text=data.get('text')
+    if not isinstance(text,str) or not 1<=len(text.strip())<=350:raise Error()
+    clean({'text':text},350)
     return text.strip()
 
 def tickets(route,data,desk):
@@ -96,7 +106,7 @@ class Handler(BaseHTTPRequestHandler):
             age=accounts.LIFETIME[self.role] if cookie else 0
             self.send_header('Set-Cookie',f'{self.cookie_name}={cookie}; Path=/; Max-Age={age}; HttpOnly; SameSite=Strict')
         self.send_header('Content-Type',mime if mime.startswith('audio/') else mime+'; charset=utf-8')
-        self.send_header('Permissions-Policy','microphone=(self)' if not self.server.desk else 'microphone=()')
+        self.send_header('Permissions-Policy','microphone=(self)')
         self.send_header('Content-Length',str(len(value)))
         self.send_header('Cache-Control','no-store')
         self.send_header('Referrer-Policy','no-referrer')
@@ -150,13 +160,16 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply([service.public(engine.CARDS[k]) for k in TOUR])
         if name=='/topics':refresh_guide()
         if name=='/status':
-            return self.reply(service.status(self.server.desk))
+            out=service.status(self.server.desk)
+            # Presence only: lets the guest page offer voice chat once the desk is signed in.
+            if not self.server.desk:out['deskReady']=accounts.staff_online(self.server.server_port+1)
+            return self.reply(out)
         if name=='/topics' and self.server.desk:return self.reply([dict(service.public(c),keywords=c["queries"]+engine.aliases.get(c["id"],[])) for c in engine.CARDS.values()])
         if name=='/topics' and not self.server.desk:
             return self.reply([{p:v[p] for p in ('id','category','zh','en')} for v in engine.CARDS.values()])
         if name=='/': name='/desk.html' if self.server.desk else '/index.html'
-        shared=('/logo.svg','/orb.js','/style.css')
-        specific=('/desk.css','/desk.js','/desk.html','/staff.css','/staff.js') if self.server.desk else (
+        shared=('/logo.svg','/orb.js','/style.css','/theme.js')
+        specific=('/desk.css','/desk.js','/desk.html','/staff.css','/staff.js','/deskvoice.js','/mic.js','/recorder.js','/voice.js') if self.server.desk else (
             '/account.js','/account.css','/tour.css','/tour.js','/house.svg','/main.js','/index.html','/mic.js','/recorder.js','/voice.js','/voice.css')
         if name in shared+specific:
             f=WEB/name[1:]
@@ -202,7 +215,9 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get('Transfer-Encoding') or len(self.headers.get_all('Content-Length',[]))!=1:raise Error()
             if self.server.desk and self.path in STAFF_ACTIONS:self.require_user()
             n=int(self.headers.get('Content-Length','0'))
-            if self.path=='/asr' and not self.server.desk:return self.speech(n)
+            if self.path=='/asr':
+                if self.server.desk:self.require_user()
+                return self.speech(n)
             if self.headers.get_content_type()!='application/json':raise Error(403)
             if not 0<n<4096: raise Error(413)
             data=json.loads(self.rfile.read(n))
@@ -213,8 +228,12 @@ class Handler(BaseHTTPRequestHandler):
             if self.path in ('/profile','/knowledge') or self.path.startswith('/orders/'):
                 return self.business(self.path,data)
             if self.path in ('/ask','/preview','/stream','/assist','/tts'):refresh_guide()
-            if self.path=='/tts' and not self.server.desk:
-                text=narration(data)
+            if self.path=='/tts':
+                if self.server.desk:
+                    self.require_user()
+                    text=staff_narration(data)
+                else:
+                    text=narration(data)
                 if not speech_slots.acquire(blocking=False):raise Error(429)
                 try:audio=voice.speak(text,'en' if data.get('lang')=='en' else 'zh')
                 finally:speech_slots.release()
@@ -226,6 +245,15 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(topic,str) or topic not in engine.CARDS:topic=''
                 if not capacity.acquire(blocking=False):raise Error(429)
                 try:out=service.draft(topic, 'en' if sess['language']=='EN' else 'zh')
+                finally:capacity.release()
+            elif self.path=='/ask' and self.server.desk:
+                # Front-desk chat with the same assistant guests get. Staff session required.
+                self.require_user()
+                text=clean(data)
+                if not capacity.acquire(blocking=False):raise Error(429)
+                try:
+                    prev=data.get('previous')
+                    out=service.assistant(text,prev if isinstance(prev,str) else '','en' if data.get('lang')=='en' else 'zh')
                 finally:capacity.release()
             elif self.path in ('/ask','/preview','/stream') and not self.server.desk:
                 text=clean(data)

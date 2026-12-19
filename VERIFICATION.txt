@@ -1,0 +1,31 @@
+前台注册修复 V4.0.1
+MODIFIED_FILE D:/Vibe coding/SAIG/巴公房子住客助手-V4/accounts.py
+DIFF_FILE D:/Vibe coding/SAIG/巴公房子住客助手-V4/v41verify/changes.diff
+VERIFICATION D:/Vibe coding/SAIG/巴公房子住客助手-V4/VERIFICATION.txt
+ROLLBACK D:/Vibe coding/SAIG/巴公房子住客助手-V4/ROLLBACK.sh
+条件分支：normalize_name(s,role) 与 staffNameError；员工初始化和重登共享规则，支持 2–24 位名及 2–10 位数字工号；住客昵称最短 2 位。显式提示账号、密码或激活码校验错误；激活要求和密码长度未降低。
+原始文件 SHA256 清单在 v41verify/before.json；未修改真实账号或覆盖激活码。
+
+BASELINE
+python -B -X utf8 v41verify/probe.py
+input: staff 前台, 100086, admin
+staff: 前台=invalid_username 100086=invalid_username admin=OK
+exit=0
+MODIFIED
+python -B -X utf8 v41verify/probe.py
+input: staff 前台, 100086, admin
+staff: 前台=OK 100086=OK admin=OK
+exit=0
+ROLLBACK
+bash ROLLBACK.sh --test
+input: V4.0.1 临时副本恢复 4.0 再测同一输入
+staff: 前台=invalid_username 100086=invalid_username admin=OK
+exit=0
+实际服务仍使用修复版。--restore 仅恢复代码不动用户数据，新格式账号在旧版可能无法登录。
+
+浏览器回归：仅使用独立临时数据库和随机密码。
+python -B -X utf8 tests/signup_browser.py
+PASS staff setup -> logout -> login: 前台
+PASS guest registration -> logout -> login: 小舟
+PASS staff setup -> logout -> login: 100086
+exit=0
