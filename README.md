@@ -1,3 +1,52 @@
+
+# 巴公房子 · 双语住客助手 V5.0（SAIG 2026 · #32）
+
+> 一台电脑上的双角色酒店演示：住客端（扫码/网页）中英双语问询、语音对话、客房服务工单；员工端在线接待、人工接管与工单闭环。
+
+## 一、评委速览
+
+| 检查项 | 状态 | 说明 |
+| --- | --- | --- |
+| 📱 手机适配 | ✅ 达标 | 手机端完成与评价；页面响应式（`web/style.css`、`desk.css`、`staff.css`） |
+| 🌗 白色 / 深色双主题 | ⚠️ 仓库未含 | 本仓库 `web/` 暂无主题切换文件（本地工作目录已新增 `web/theme.js`，尚未提交同步，待补） |
+| 🐙 提交到 GitHub | ✅ 达标 | 即本仓库（公开） |
+| 🧾 代码管理 | ✅ 达标 | Git 历史完整；`tests/` 17 个测试与用例（172 双语标准题等） |
+| 🤖 AI 模型声明 | ✅ 已写明 | 默认本地优先检索（不配云模型也能用）；可选 **Kimi**（`kimi.py` 固定 `kimi-k3.1-pro`，SSE 流式，员工确认后才发送）；语音复用本机贾维斯语音模块 |
+| 🖥️ 前后端分离 | ✅ 达标 | 前端 `web/`（住客端 + 员工端静态页）；后端 Python `server.py`（双端口 8832 / 8833） |
+| 🗄️ 数据库 | ✅ 达标 | SQLite：`%LOCALAPPDATA%\BagongHouse\concierge-v4.sqlite3`（账号、收藏、工单、评分、知识覆盖项） |
+| 🎬 演示视频 | ⚠️ 无视频 | `交付资料/五张关键截图/` 5 张 + `交付资料/补充演示/` 11 张 + `测试记录.txt` + `一页说明.pdf` |
+
+## 二、项目亮点
+
+- **双角色双端口**：住客端（8832）与员工端（8833）同机运行；在线接待同屏保留排队、接入、双语知识库与 AI 草稿。
+- **本地优先检索**：172 个双语标准题 + 1,029 条口语短语 + 88 个改写题（含 48 题新增）测试；AI 草稿须员工确认后发送，转人工只交接匿名主题、语言和编号。
+- **工单闭环**：住客提交 → 员工接单/处理/完成 → 住客评价一次；运营统计取自 SQLite 实际工单。
+- **六大知识主题**：老楼历史与修缮、汉口出行与知音号、老楼语音导览、语音对话、六类客房服务、双语知识维护。
+- 隐私：不发送账号、密码、工单或完整历史；密钥走 Windows 凭据（`keyring_win.py`）。
+
+## 三、文件清单与说明
+
+| 文件 / 目录 | 说明 |
+| --- | --- |
+| `README.md` | 本文件 + 原说明（三分钟体验、测试结果） |
+| `server.py` | Python HTTP 服务：住客端 8832 / 员工端 8833，静态页 + API |
+| `service.py` | 业务服务层 |
+| `engine.py` | 本地知识检索 / 匹配 |
+| `kimi.py` | 可选 Kimi 云端调用（`kimi-k3.1-pro`，SSE） |
+| `keyring_win.py` | Windows 凭据保存 Kimi 密钥 |
+| `accounts.py` | 账号注册 / 登录 / 会话（scrypt 哈希） |
+| `operations.py` | 运营统计与工单 |
+| `voice.py` / `voice_worker.py` | 语音对话与工作进程 |
+| `data/knowledge.json` | 双语知识卡 |
+| `web/` | 前端 19 个文件：`index.html`（住客端）、`desk.html`（员工端）、`main.js`、`desk.js`、`desk.css`、`staff.js`、`staff.css`、`account.js`/`account.css`、`tour.js`/`tour.css`、`voice.js`/`voice.css`、`mic.js`、`orb.js`、`recorder.js`、`house.svg`、`logo.svg`、`style.css` |
+| `tests/` | 17 个测试与用例：`accounts_api.py`、`accounts_browser.py`、`browser.py`、`cloud20.py`、`cloud_cases.py`、`coverage.py`、`evaluate.py`、`test_operations.py`、`voice_api.py`、`voice_browser.py` 与 `guest20.json`、`new48.json`、`v4_fixture.py` 等 |
+| `交付资料/` | `一页说明.html/pdf`、`测试记录.txt`、`知识来源.md`、`五张关键截图/` 5 张、`补充演示/` 11 张 |
+| `启动巴公住客助手.cmd`、`启动比赛语音.cmd`、`查看前台激活码.cmd`、`配置Kimi密钥.cmd` | Windows 启动 / 语音 / 激活码 / 密钥配置脚本 |
+
+---
+
+<!-- ===== 以下为原 README 正文 ===== -->
+
 # 巴公房子 · 双语住客助手 V5.0
 
 **一台电脑上的双角色酒店演示。** 打开 [住客端](http://127.0.0.1:8832/) · [员工端](http://127.0.0.1:8833/) · [一页说明](交付资料/一页说明.pdf) · [验收记录](交付资料/测试记录.txt)。
